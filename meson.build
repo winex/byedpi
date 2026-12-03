@@ -1,7 +1,7 @@
 project(
 	'byedpi',
 	'c',
-	version: '0.17.3',
+	version: files('VERSION'),
 	license: 'MIT',
 	default_options: [
 		'c_std=c99',
@@ -13,7 +13,11 @@ project(
 
 cc = meson.get_compiler('c')
 
-add_project_arguments('-D_DEFAULT_SOURCE', language: 'c')
+add_project_arguments(
+	'-D_DEFAULT_SOURCE',
+	'-DVERSION="' + meson.project_version() + '"',
+	language: 'c'
+)
 
 # Match the warning suppression flags from the original Makefile
 warning_flags = cc.get_supported_arguments([
