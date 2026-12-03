@@ -29,7 +29,9 @@
     #define close(fd) closesocket(fd)
 #endif
 
-#define VERSION "17.3"
+#ifndef VERSION
+#error "VERSION must be defined by the build system (e.g., -DVERSION=\"0.0.1\")"
+#endif
 
 ASSERT(sizeof(struct in_addr) == 4)
 ASSERT(sizeof(struct in6_addr) == 16)
