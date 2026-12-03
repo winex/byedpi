@@ -1,6 +1,8 @@
 TARGET = ciadpi
+VERSION := $(shell cat VERSION)
 
 CPPFLAGS = -D_DEFAULT_SOURCE
+CPPFLAGS += -DVERSION=\"$(VERSION)\"
 CFLAGS += -I. -std=c99 -O2 -Wall -Wno-unused -Wextra -Wno-unused-parameter -pedantic
 WIN_LDFLAGS = -lws2_32 -lmswsock
 
