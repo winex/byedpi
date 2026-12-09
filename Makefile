@@ -24,6 +24,9 @@ $(TARGET): $(OBJ)
 windows: $(OBJ) $(WIN_OBJ)
 	$(CC) -o $(TARGET).exe $(OBJ) $(WIN_OBJ) $(WIN_LDFLAGS)
 
+# recompile when modified
+main.o: VERSION
+
 $(OBJ): $(HEADERS)
 .c.o:
 	$(CC) $(CPPFLAGS) $(CFLAGS) -c $<
