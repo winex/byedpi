@@ -131,7 +131,7 @@ struct poolhd *init_pool(int count);
 
 struct eval *add_event(struct poolhd *pool, evcb_t cb, int fd, int e);
 
-struct eval *add_pair(struct poolhd *pool, struct eval *val, int sfd, int e);
+//struct eval *add_pair(struct poolhd *pool, struct eval *val, int sfd, int e);
 
 void del_event(struct poolhd *pool, struct eval *val);
 
