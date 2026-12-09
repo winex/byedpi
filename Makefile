@@ -1,5 +1,5 @@
 TARGET = ciadpi
-VERSION != head -n 1 VERSION
+VERSION != git describe --tags --always --dirty 2>/dev/null || head -n 1 VERSION
 
 CPPFLAGS = -D_DEFAULT_SOURCE
 CPPFLAGS += -DVERSION=\"$(VERSION)\"
